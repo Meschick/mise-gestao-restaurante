@@ -1,4 +1,6 @@
-# 🍳 Mise — Gestão de Restaurante
+# 🍳 Mise — Gestão de Restaurante 
+
+![CI](https://github.com/Meschick/mise-gestao-restaurante/actions/workflows/ci.yml/badge.svg)
 
 Sistema de gestão de estoque para restaurantes, com foco em controle
 de validade e redução de desperdício.
