@@ -4,6 +4,15 @@
     <ProjectReference Include="..\Mise.Application\Mise.Application.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="10.0.12" />
+    <!-- Fixa a dependência transitiva (via Microsoft.Data.SqlClient) numa versão
+       sem vulnerabilidade conhecida, apontada pelo NuGet Audit.
+       Pode ser removido quando o SqlClient já trouxer uma versão corrigida. -->
+       
+    <PackageReference Include="System.Security.Cryptography.Pkcs" Version="10.0.16" />
+  </ItemGroup>
+
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
