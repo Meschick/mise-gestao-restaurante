@@ -9,7 +9,7 @@ builder.Services.AddControllers();
 builder.Services.AddOpenApi();
 
 var connectionString = builder.Configuration.GetConnectionString("Mise")
- ?? throw new InvalidOperationException("Connection string 'Mise' não encontrada. Configure com: dotnet user-secrets set \"ConnectionStrings:Mise\" \"...\""); 
+ ?? throw new InvalidOperationException("Connection string 'Mise' não encontrada. Configure com: dotnet user-secrets set \"ConnectionStrings:Mise\" \"...\"");
 
 builder.Services.AddInfrastructure(connectionString);
 
