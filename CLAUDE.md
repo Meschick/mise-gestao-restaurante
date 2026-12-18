@@ -30,6 +30,38 @@ Regras:
 - Dentro de cada camada, organize por módulo de negócio: `Estoque/`, depois `Compras/` etc.
 - Registro de DI da infraestrutura via `AddInfrastructure()` (em `DependencyInjection.cs`).
 
+## Front-end (web/)
+
+Angular 22 standalone + Angular Material (M3), zoneless. Organização **core / shared / features**:
+
+```
+web/src/
+  styles.scss              → tema Material (mat.theme) + estilos globais mínimos
+  styles/_tokens.scss      → design tokens (--mise-*): cores, fontes, raios. Use-os, nunca hex solto
+  styles/_theme-colors.scss→ paleta M3 GERADA a partir de #1F7A5A (ng generate @angular/material:theme-color). Não editar à mão
+  app/
+    app.routes.ts          → rota '' carrega o Shell (layout); features entram como filhas via loadChildren
+    core/                  → peças únicas da aplicação (singletons): layout/, e no futuro auth/, interceptors/
+      layout/              → shell (sidenav), sidebar, topbar, navigation.ts (itens do menu), breadcrumb.ts
+    shared/                → reutilizável e "burro" (sem regra de negócio): components/, pipes/, directives/
+    features/<modulo>/     → um por módulo de negócio, espelhando o back-end (estoque/, depois compras/...)
+      <modulo>.routes.ts   → rotas do módulo (lazy)
+      <tela>/              → componente de página + futuros data-access (service HTTP) e models
+```
+
+Regras:
+- `features` podem importar `core` e `shared`; `shared` não importa `features`; uma feature não importa outra.
+- Componentes standalone, `ChangeDetectionStrategy.OnPush`, `.ts/.html/.scss` separados.
+- Nomenclatura do style guide atual do Angular: arquivo `topbar.ts` → classe `Topbar` (sem sufixo `.component`);
+  páginas roteadas usam sufixo `-page` (`unidades-medida-page.ts` → `UnidadesMedidaPage`).
+- Estado com **signals** (`signal`, `input()`, `output()`, `toSignal`); controle de fluxo `@if`/`@for`.
+- Cada rota declara `title` e `data.breadcrumb` (lido pela topbar). Nova tela? Adicione `route` em `core/layout/navigation.ts`.
+- Customize componentes Material com os mixins `mat.<componente>-overrides`, não sobrescrevendo classes `.mdc-*`.
+- Ícones: Material Symbols Outlined (`<mat-icon>nome</mat-icon>`).
+- Chamadas HTTP usam caminho relativo `/api/...`; em dev o `proxy.conf.json` encaminha para `http://localhost:5210`.
+
+Comandos (dentro de `web/`): `npm start` (dev server + proxy), `npm run build`, `npm test`.
+
 ## Modelo de dados
 
 O modelo ER do MVP está em @docs/modelo-er.md (5 tabelas + ASP.NET Identity).

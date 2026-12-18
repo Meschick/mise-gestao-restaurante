@@ -1,0 +1,33 @@
+<header class="topbar">
+  @if (showMenuButton()) {
+    <button mat-icon-button type="button" aria-label="Abrir menu" (click)="menuToggle.emit()">
+      <mat-icon>menu</mat-icon>
+    </button>
+  }
+
+  <nav class="topbar__breadcrumb" aria-label="Você está em">
+    <ol>
+      @for (crumb of breadcrumb(); track $index; let last = $last) {
+        <li [attr.aria-current]="last ? 'page' : null">{{ crumb }}</li>
+      }
+    </ol>
+  </nav>
+
+  <label class="topbar__search">
+    <mat-icon aria-hidden="true">search</mat-icon>
+    <input type="search" placeholder="Buscar no Mise" aria-label="Buscar no Mise" />
+  </label>
+
+  <button
+    mat-icon-button
+    type="button"
+    class="topbar__alerts"
+    aria-label="Alertas"
+    [matBadge]="alertasPendentes()"
+    [matBadgeHidden]="alertasPendentes() === 0"
+    matBadgeSize="small"
+    [matBadgeDescription]="alertasPendentes() + ' alertas pendentes'"
+  >
+    <mat-icon>notifications</mat-icon>
+  </button>
+</header>

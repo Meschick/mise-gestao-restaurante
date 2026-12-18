@@ -1,0 +1,116 @@
+@use '@angular/material' as mat;
+
+:host {
+  display: block;
+  height: 100%;
+}
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 16px 12px;
+  box-sizing: border-box;
+
+  // Itens do menu sobre fundo escuro, via tokens oficiais do Material.
+  @include mat.list-overrides(
+    (
+      list-item-one-line-container-height: 40px,
+      list-item-container-shape: var(--mise-radius-sm),
+      active-indicator-shape: var(--mise-radius-sm),
+      active-indicator-color: var(--mise-sidebar-item-active-bg),
+      list-item-label-text-color: var(--mise-sidebar-text),
+      list-item-hover-label-text-color: #fff,
+      list-item-focus-label-text-color: #fff,
+      list-item-label-text-size: 14px,
+      list-item-label-text-weight: 500,
+      list-item-leading-icon-color: var(--mise-sidebar-text),
+      list-item-hover-leading-icon-color: #fff,
+      list-item-leading-icon-size: 20px,
+      list-item-leading-icon-start-space: 12px,
+      list-item-leading-icon-end-space: 12px,
+      list-item-hover-state-layer-color: #fff,
+      list-item-focus-state-layer-color: #fff,
+      list-item-disabled-label-text-color: var(--mise-sidebar-text-disabled),
+      list-item-disabled-leading-icon-color: var(--mise-sidebar-text-disabled),
+      list-item-disabled-label-text-opacity: 1,
+      list-item-disabled-leading-icon-opacity: 1,
+    )
+  );
+}
+
+.sidebar__brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 4px 8px 20px;
+}
+
+.sidebar__logo {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--mise-radius-md);
+  background: var(--mise-color-brand);
+  color: var(--mise-color-brand-contrast);
+}
+
+.sidebar__name {
+  display: block;
+  font: 700 20px/1.1 var(--mise-font-display);
+  color: #fff;
+}
+
+.sidebar__tagline,
+.sidebar__user-role {
+  display: block;
+  font-size: 12px;
+  color: var(--mise-sidebar-text-muted);
+}
+
+.sidebar__nav {
+  flex: 1;
+  overflow-y: auto;
+
+  .mat-mdc-nav-list {
+    padding: 0;
+  }
+}
+
+.sidebar__section-title {
+  margin: 20px 12px 6px;
+  font: 600 11px/1 var(--mise-font-body);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--mise-sidebar-text-muted);
+}
+
+.sidebar__user {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+  padding: 12px;
+  border-radius: var(--mise-radius-md);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.sidebar__avatar {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--mise-color-brand);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.sidebar__user-name {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: #fff;
+}

@@ -1,39 +1,49 @@
-// Include theming for Angular Material with `mat.theme()`.
-// This Sass mixin will define CSS variables that are used for styling Angular Material
-// components according to the Material 3 design spec.
-// Learn more about theming and how to use it for your application's
-// custom components at https://material.angular.dev/guide/theming
+// Estilos globais: tema do Angular Material + design tokens do Mise.
+// Estilos de componente ficam no .scss de cada componente, não aqui.
 @use '@angular/material' as mat;
+@use './styles/theme-colors' as mise-colors;
+@use './styles/tokens';
 
 html {
   height: 100%;
+  color-scheme: light;
+
   @include mat.theme(
     (
       color: (
-        primary: mat.$azure-palette,
-        tertiary: mat.$blue-palette,
+        primary: mise-colors.$primary-palette,
+        tertiary: mise-colors.$tertiary-palette,
+        theme-type: light,
       ),
-      typography: Roboto,
+      typography: (
+        plain-family: (Inter, system-ui, sans-serif),
+        brand-family: ('Space Grotesk', Inter, system-ui, sans-serif),
+      ),
       density: 0,
+    )
+  );
+
+  // O M3 usa o tom 40 da paleta gerada como "primary" (#036c4d).
+  // Fixamos o verde exato da marca para botões, links e indicadores.
+  @include mat.theme-overrides(
+    (
+      primary: #1f7a5a,
     )
   );
 }
 
 body {
-  // Default the application to a light color theme. This can be changed to
-  // `dark` to enable the dark color theme, or to `light dark` to defer to the
-  // user's system settings.
-  color-scheme: light;
-
-  // Set a default background, font and text colors for the application using
-  // Angular Material's system-level CSS variables. Learn more about these
-  // variables at https://material.angular.dev/guide/system-variables
-  background-color: var(--mat-sys-surface);
-  color: var(--mat-sys-on-surface);
-  font: var(--mat-sys-body-medium);
-
-  // Reset the user agent margin.
   margin: 0;
   height: 100%;
+  background-color: var(--mise-color-page-bg);
+  color: var(--mise-color-text);
+  font: var(--mat-sys-body-medium);
+  font-family: var(--mise-font-body);
+  -webkit-font-smoothing: antialiased;
 }
-/* You can add global styles to this file, and also import other style files */
+
+h1,
+h2,
+h3 {
+  font-family: var(--mise-font-display);
+}

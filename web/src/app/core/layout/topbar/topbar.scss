@@ -1,0 +1,102 @@
+@use '@angular/material' as mat;
+
+:host {
+  display: block;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: var(--mise-topbar-height);
+  padding: 0 24px;
+  background: var(--mise-color-surface);
+  border-bottom: 1px solid var(--mise-color-border);
+
+  @media (max-width: 599.98px) {
+    gap: 8px;
+    padding: 0 8px;
+  }
+}
+
+.topbar__breadcrumb {
+  flex: 1;
+  min-width: 0;
+
+  ol {
+    display: flex;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 13px;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+
+  li {
+    color: var(--mise-color-text-muted);
+  }
+
+  li + li::before {
+    content: '/';
+    margin: 0 8px;
+    color: var(--mise-color-text-muted);
+  }
+
+  li[aria-current='page'] {
+    color: var(--mise-color-text);
+    font-weight: 600;
+  }
+}
+
+.topbar__search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 220px;
+  height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--mise-color-border);
+  border-radius: var(--mise-radius-sm);
+  background: var(--mise-color-page-bg);
+  color: var(--mise-color-text-muted);
+
+  &:focus-within {
+    border-color: var(--mise-color-brand);
+  }
+
+  mat-icon {
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+  }
+
+  input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    font: inherit;
+    font-size: 13px;
+    color: var(--mise-color-text);
+  }
+
+  @media (max-width: 599.98px) {
+    display: none;
+  }
+}
+
+.topbar__alerts {
+  border: 1px solid var(--mise-color-border);
+
+  @include mat.badge-overrides(
+    (
+      background-color: var(--mise-color-alert),
+      text-color: #fff,
+    )
+  );
+}

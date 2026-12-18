@@ -1,0 +1,38 @@
+// Design tokens do Mise.
+// Cores e medidas do design que NÃO vêm do tema do Angular Material.
+// Use sempre estas variáveis nos componentes, nunca o hex direto.
+
+:root {
+  // Marca
+  --mise-color-brand: #1f7a5a;
+  --mise-color-brand-contrast: #ffffff;
+
+  // Superfícies
+  --mise-color-page-bg: #f4f6f3;
+  --mise-color-surface: #ffffff;
+  --mise-color-border: #e3e8e4;
+
+  // Texto
+  --mise-color-text: #14211b;
+  --mise-color-text-muted: #5b6b63;
+
+  // Menu lateral (fundo escuro)
+  --mise-sidebar-bg: #0f2a22;
+  --mise-sidebar-text: #dfe9e4;
+  --mise-sidebar-text-muted: #7fa594;
+  --mise-sidebar-text-disabled: #5f7f72;
+  --mise-sidebar-item-active-bg: rgba(255, 255, 255, 0.08);
+  --mise-sidebar-width: 240px;
+
+  // Alertas
+  --mise-color-alert: #d9480f;
+
+  // Tipografia
+  --mise-font-body: 'Inter', system-ui, sans-serif;
+  --mise-font-display: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+
+  // Formas e espaçamento
+  --mise-radius-sm: 6px;
+  --mise-radius-md: 10px;
+  --mise-topbar-height: 64px;
+}
